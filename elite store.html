@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elite Store | Juega Más. Paga Menos.</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#0f172a;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* Scroll */
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#3b82f6;
+    border-radius:20px;
+}
+
+/* Header */
+
+header{
+    position:fixed;
+    width:100%;
+    top:0;
+    z-index:1000;
+    backdrop-filter:blur(10px);
+    background:rgba(0,0,0,.75);
+    border-bottom:1px solid rgba(255,255,255,.1);
+}
+
+.navbar{
+    max-width:1400px;
+    margin:auto;
+    padding:15px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.logo img{
+    width:70px;
+}
+
+.logo h1{
+    color:#3b82f6;
+    font-size:28px;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:30px;
+}
+
+nav a{
+    text-decoration:none;
+    color:white;
+    font-weight:600;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#3b82f6;
+}
+
+/* Hero */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:100px 20px;
+    background:
+    linear-gradient(rgba(15,23,42,.75),rgba(15,23,42,.90)),
+    url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1800&q=80');
+    background-size:cover;
+    background-position:center;
+}
+
+.hero-content{
+    max-width:900px;
+}
+
+.hero h2{
+    font-size:65px;
+    margin-bottom:20px;
+}
+
+.hero h2 span{
+    color:#3b82f6;
+}
+
+.hero p{
+    font-size:20px;
+    color:#cbd5e1;
+    margin-bottom:35px;
+}
+
+.btn{
+    display:inline-block;
+    padding:15px 40px;
+    background:linear-gradient(135deg,#3b82f6,#2563eb);
+    color:white;
+    text-decoration:none;
+    border-radius:10px;
+    font-weight:700;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-5px);
+}
+
+/* Secciones */
+
+section{
+    padding:100px 8%;
+}
+
+.section-title{
+    text-align:center;
+    font-size:42px;
+    margin-bottom:60px;
+}
+
+.section-title span{
+    color:#3b82f6;
+}
+
+/* Categorías */
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:#1e293b;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    transition:.4s;
+    border:1px solid rgba(255,255,255,.08);
+    box-shadow:0 10px 30px rgba(59,130,246,.15);
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    border-color:#3b82f6;
+    box-shadow:0 15px 40px rgba(59,130,246,.30);
+}
+
+.card h3{
+    margin:20px 0;
+}
+
+/* Juegos */
+
+.games{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.game{
+    overflow:hidden;
+    border-radius:20px;
+    background:#1e293b;
+}
+
+.game img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+}
+
+.game-info{
+    padding:20px;
+}
+
+/* Estadísticas */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+}
+
+.stat{
+    text-align:center;
+    background:#1e293b;
+    padding:30px;
+    border-radius:20px;
+}
+
+.number{
+    font-size:42px;
+    color:#3b82f6;
+    font-weight:800;
+}
+
+/* Testimonios */
+
+.testimonial{
+    background:#1e293b;
+    padding:30px;
+    border-radius:20px;
+}
+
+.testimonial p{
+    color:#94a3b8;
+}
+
+/* Footer */
+
+footer{
+    text-align:center;
+    padding:40px;
+    background:#000;
+    border-top:1px solid rgba(255,255,255,.08);
+}
+
+/* Botón WhatsApp */
+
+.whatsapp{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    background:#25D366;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:30px;
+    text-decoration:none;
+    z-index:999;
+}
+
+/* Animaciones */
+
+.hidden{
+    opacity:0;
+    transform:translateY(50px);
+    transition:all .8s ease;
+}
+
+.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+@media(max-width:768px){
+
+.hero h2{
+    font-size:40px;
+}
+
+nav ul{
+    gap:15px;
+}
+
+.logo h1{
+    font-size:22px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<header>
+<div class="navbar">
+
+<div class="logo">
+
+<!-- REEMPLAZA logo.png POR TU LOGO -->
+<img src="Elite_Store_Logo(1).png.png" alt="Elite Store">
+
+<h1>Elite Store</h1>
+
+</div>
+
+<nav>
+<ul>
+<li><a href="#inicio">Inicio</a></li>
+<li><a href="#categorias">Categorías</a></li>
+<li><a href="#destacados">Destacados</a></li>
+<li><a href="#contacto">Contacto</a></li>
+</ul>
+</nav>
+
+</div>
+</header>
+
+<section class="hero" id="inicio">
+
+<div class="hero-content">
+
+<h2>Juega Más. <span>Paga Menos.</span> Disfruta Siempre.</h2>
+
+<p>
+Tu tienda gamer para PlayStation, Xbox, Nintendo y PC.
+Encuentra contenido premium, ofertas especiales y novedades del mundo gaming.
+</p>
+
+<a href="#destacados" class="btn">
+Explorar Juegos
+</a>
+
+</div>
+
+</section>
+
+<section id="categorias">
+
+<h2 class="section-title">
+Nuestras <span>Categorías</span>
+</h2>
+
+<div class="grid hidden">
+
+<div class="card">
+<h3>🎮 PlayStation</h3>
+<p>Juegos, membresías y contenido premium.</p>
+</div>
+
+<div class="card">
+<h3>🟢 Xbox</h3>
+<p>Ofertas exclusivas y experiencias únicas.</p>
+</div>
+
+<div class="card">
+<h3>🔴 Nintendo</h3>
+<p>Los mejores títulos para Nintendo Switch.</p>
+</div>
+
+<div class="card">
+<h3>🖥️ PC Gaming</h3>
+<p>Juegos y software para gamers exigentes.</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="destacados">
+
+<h2 class="section-title">
+Juegos <span>Destacados</span>
+</h2>
+
+<div class="games hidden">
+
+<div class="game">
+<img src="https://images.unsplash.com/photo-1511512578047-dfb367046420" alt="">
+<div class="game-info">
+<h3>EA Sports FC</h3>
+</div>
+</div>
+
+<div class="game">
+<img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8" alt="">
+<div class="game-info">
+<h3>Call Of Duty</h3>
+</div>
+</div>
+
+<div class="game">
+<img src="https://images.unsplash.com/photo-1542751110-97427bbecf20" alt="">
+<div class="game-info">
+<h3>Minecraft</h3>
+</div>
+</div>
+
+<div class="game">
+<img src="https://images.unsplash.com/photo-1534423861386-85a16f5d13fd" alt="">
+<div class="game-info">
+<h3>GTA V</h3>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2 class="section-title">
+¿Por qué elegir <span>Elite Store?</span>
+</h2>
+
+<div class="stats hidden">
+
+<div class="stat">
+<div class="number">100%</div>
+<p>Seguridad</p>
+</div>
+
+<div class="stat">
+<div class="number">24/7</div>
+<p>Atención</p>
+</div>
+
+<div class="stat">
+<div class="number">500+</div>
+<p>Productos</p>
+</div>
+
+<div class="stat">
+<div class="number">1000+</div>
+<p>Clientes</p>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2 class="section-title">
+Opiniones de <span>Clientes</span>
+</h2>
+
+<div class="grid hidden">
+
+<div class="testimonial">
+<p>
+"Excelente atención y entregas rápidas. Muy recomendado."
+</p>
+</div>
+
+<div class="testimonial">
+<p>
+"Compré mi juego favorito y todo fue seguro."
+</p>
+</div>
+
+<div class="testimonial">
+<p>
+"Una de las mejores tiendas gamer que he encontrado."
+</p>
+</div>
+
+</div>
+
+</section>
+
+<footer id="contacto">
+
+<h3>Elite Store</h3>
+
+<p>
+Juegos Premium • Descargas Rápidas • Seguridad Garantizada
+</p>
+
+<br>
+
+<p>
+WhatsApp: +57 XXX XXX XXXX
+</p>
+
+<p>
+Correo: contacto@elitestore.com
+</p>
+
+<br>
+
+<p>
+© 2026 Elite Store. Todos los derechos reservados.
+</p>
+
+</footer>
+
+<a class="whatsapp" href="#">
+💬
+</a>
+
+<script>
+
+const observer = new IntersectionObserver((entries)=>{
+
+entries.forEach((entry)=>{
+
+if(entry.isIntersecting){
+entry.target.classList.add("show");
+}
+
+});
+
+});
+
+document.querySelectorAll(".hidden").forEach((el)=>{
+observer.observe(el);
+});
+
+</script>
+
+</body>
+</html>
+
+
+
